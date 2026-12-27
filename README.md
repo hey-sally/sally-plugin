@@ -2,7 +2,7 @@
 
 Work with [Sally](https://www.heysally.io), the B2B prospecting platform, from your AI assistant. Each plugin brings the Sally connector and a set of skills that know which Sally tools to use, in what order, and what to ask you before writing, spending or sending.
 
-## Two versions
+## Two versions for Sally users
 
 | | Sally MCP Full (`sally`) | Sally MCP Core (`sally-core`) |
 | -- | -- | -- |
@@ -16,22 +16,35 @@ Core leaves out social network automation with personal sessions, messaging with
 
 Install one of the two, not both: they share the same skills.
 
+## Without a Sally account
+
+Sally Basics (`sally-basics`) has two skills and no connector. It asks for no account and no sign-in, and sends nothing to Sally.
+
+| Skill | What it does |
+| -- | -- |
+| `icp-definer` | Defines your ideal customer from your website and what you know about your customers |
+| `cold-email-sequence` | Writes three cold emails, with the days between them and the reason for each one |
+
+If you start using Sally later, install Full or Core and remove this one: both have their own `icp-definer`, which can also save the result.
+
 ## Skills
 
 | Skill | What it does | Writes or spends |
 | -- | -- | -- |
 | `getting-started` | Checks connection, accounts and credits, and picks the next step | No |
+| `icp-definer` | Defines the ideal customer and the context Sally's AI uses | Yes |
 | `build-lead-list` | Turns an ideal customer profile or your spreadsheet into a reviewed list | Yes |
 | `enrich-and-score` | Completes data and rates fit with evidence | Yes |
-| `write-messages` | Writes and saves messages, and previews them with real contacts | Yes |
-| `design-workflow` | Builds a workflow as a paused draft | Yes |
+| `write-messages` | Writes and saves messages, and previews them with real contacts, or leaves one-to-one emails as tasks | Yes |
+| `design-workflow` | Builds a workflow as a paused draft, also from a sequence you already have | Yes |
 | `launch-workflow` | Enrolls and activates, the only one that does | Yes |
 | `reply-triage` | Handles opt-outs first, then drafts and sends approved replies | Yes |
+| `meeting-brief` | Prepares a meeting with the history in Sally and news of the company | Only notes, if you ask |
 | `workflow-performance` | Finds what works, where prospects are lost and what to test, with an optional visual report | No |
 
 ## Install
 
-You need a Sally account. When you connect, Sally asks you to sign in and approve the access.
+For Full and Core you need a Sally account. When you connect, Sally asks you to sign in and approve the access.
 
 **Claude (web and desktop).** Go to Customize > Plugins > Add marketplace, enter `hey-sally/sally-plugin`, add the plugin and connect Sally from its Connectors tab.
 
@@ -42,7 +55,9 @@ You need a Sally account. When you connect, Sally asks you to sign in and approv
 /plugin install sally@heysally
 ```
 
-For Core, install `sally-core@heysally`. Then run `/mcp` to sign in to Sally.
+For Core, install `sally-core@heysally`. Then run `/mcp` to sign in to Sally. Without an account, install `sally-basics@heysally`.
+
+**One skill in Claude, on any plan.** Download its zip from the [releases](https://github.com/hey-sally/sally-plugin/releases) and upload it in Customize > Skills. It needs code execution turned on in the settings.
 
 **Team and Enterprise.** If your organization blocks other sources, an owner has to add the marketplace in the organization settings.
 
@@ -54,8 +69,14 @@ Some skills offer something your assistant may already be able to do. They ask f
 
 | Skill | What it may offer | What it uses |
 | -- | -- | -- |
+| `icp-definer` | Reading the website of your company | Public pages, and what you tell it |
 | `build-lead-list` | Reading your spreadsheet. In Full, looking for companies on the web | The rows of your file, and public pages of companies |
 | `enrich-and-score` | Checking the website or news of a company. A spreadsheet with the ratings | Names of companies to search. Names, companies and ratings in the file, with no emails or phones |
+| `write-messages` | Looking for recent news of a company | Names of companies to search |
+| `design-workflow` | Reading a sequence you already have | Its steps and texts |
+| `reply-triage` | Free times from your calendar | When you are busy, not your events |
+| `meeting-brief` | News of the company. A page with the brief | Name of the company to search. The history with that contact in the page |
+| `cold-email-sequence` | A recent fact, if you write to one company | Name of the company to search |
 | `workflow-performance` | A page with the funnels, to compare or to show | Totals per workflow, with no contact data |
 
 A file or a page made this way is kept by your assistant, not by Sally. Check what it contains before you share it.
@@ -73,7 +94,7 @@ A file or a page made this way is kept by your assistant, not by Sally. Check wh
 `skills/` is the only source. `plugins/*/skills/` is generated: don't edit it by hand.
 
 1. Edit `skills/<name>/SKILL.md` and raise its `metadata.version`. The common rules are in `skills/_shared/`, inserted with markers, and changing them changes every skill that includes them.
-2. Text for one version goes between `<!-- full -->` or `<!-- core -->` and `<!-- end -->`.
+2. Text for one version goes between `<!-- full -->`, `<!-- core -->` or `<!-- basics -->` and `<!-- end -->`. For two, `<!-- full core -->`. A new skill goes in Full and Core, unless `SKILL_PLUGINS` in `scripts/build.mjs` says otherwise.
 3. Raise `version` in the `plugin.json` of each plugin that changes. Without it, people who already installed the plugin don't get the change.
 4. Run `node scripts/build.mjs` and commit the result.
 

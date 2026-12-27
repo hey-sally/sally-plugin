@@ -2,7 +2,7 @@
 name: getting-started
 description: Check that Sally is connected and ready, and pick what to do next. Use when the user just installed or connected Sally, asks what Sally can do here, or a Sally tool fails for a reason that isn't clear. Read-only.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Get started with Sally
@@ -15,16 +15,18 @@ This skill only reads. It spends no credits and changes nothing.
 2. For that team, call `sally_list_connections`, `sally_get_credits` and `sally_get_team_context`.
 3. Show a short status: team and role, connected accounts and any that need reconnecting, available credits, and whether the AI context has products and buyer personas.
 4. Point out only what blocks the user's goal, and who can fix it. Connecting accounts and buying credits are done in the Sally app.
-5. Ask what they want to do, or suggest one next step, and go on with the matching skill.
+5. Ask what they want to do, or suggest one next step, and go on with the matching skill. If the AI context has no products or buyer personas, suggest `icp-definer` first: the other skills write and rate with it.
 
 | The user wants to | Skill |
 | -- | -- |
+| Define who to sell to | `icp-definer` |
 | Find or select prospects | `build-lead-list` |
 | Complete data and rate fit | `enrich-and-score` |
 | Write or improve messages | `write-messages` |
 | Build a sequence | `design-workflow` |
 | Enroll people and start sending | `launch-workflow` |
 | Answer replies | `reply-triage` |
+| Prepare a meeting | `meeting-brief` |
 | Know what is working | `workflow-performance` |
 
 ## When something fails

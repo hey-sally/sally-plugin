@@ -1,0 +1,13 @@
+{
+    "name": "sally-basics",
+    "displayName": "Sally Basics",
+    "version": "1.0.0",
+    "description": "Two prospecting skills from Sally that work without an account: define your ideal customer and write a three-email sequence.",
+    "author": {
+        "name": "Sally"
+    },
+    "homepage": "https://www.heysally.io",
+    "privacyPolicyUrl": "https://www.heysally.io/privacy",
+    "license": "UNLICENSED",
+    "keywords": ["b2b", "sales", "prospecting", "outbound", "icp", "cold-email"]
+}

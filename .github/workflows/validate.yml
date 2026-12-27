@@ -31,3 +31,4 @@ jobs:
                   claude plugin validate . --strict
                   claude plugin validate plugins/sally --strict
                   claude plugin validate plugins/sally-core --strict --profile directory
+                  claude plugin validate plugins/sally-basics --strict --profile directory
