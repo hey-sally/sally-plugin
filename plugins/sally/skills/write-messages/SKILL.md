@@ -2,7 +2,7 @@
 name: write-messages
 description: Write or improve prospecting messages in Sally, such as first messages, follow-ups, call scripts and full sequences, with variables and AI blocks. Use when the user asks for outreach copy, a cold email, a follow-up or a better version of a workflow message.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Write prospecting messages

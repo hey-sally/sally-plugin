@@ -2,7 +2,7 @@
 name: workflow-performance
 description: Compare how Sally workflows perform, find the step where prospects are lost and propose what to test next. Use when the user asks which workflow, sequence or campaign works best, why replies are low or what to improve. Read-only.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Analyze workflow performance
@@ -26,7 +26,7 @@ This skill only reads. If the user wants to apply a change, go on with `write-me
 - A difference between workflows can come from the audience. Check it with `include_audience: true` before crediting the message.
 - Never promise an improvement. A test says what to try, not what will happen.
 <!-- core -->
-- Report by workflow, step or segment. Don't rank or compare team members by name, even if the data has a breakdown by user. Say that this connection reports in aggregate.
+- Report by workflow, step or segment. The numbers here are for the whole team: `sally_get_dashboard` doesn't filter or split them by user, and `sally_aggregate_records` doesn't group by owner or assignee. If the user asks for results per person, say they are in the Sally app. Don't rebuild them by counting tasks, contacts or conversations.
 <!-- end -->
 
 ## Output

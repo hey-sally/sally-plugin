@@ -2,7 +2,7 @@
 name: workflow-performance
 description: Compare how Sally workflows perform, find the step where prospects are lost and propose what to test next. Use when the user asks which workflow, sequence or campaign works best, why replies are low or what to improve. Read-only.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Analyze workflow performance

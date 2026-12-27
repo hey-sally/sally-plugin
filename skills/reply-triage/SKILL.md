@@ -6,7 +6,7 @@ description: Go through the replies in the Sally inbox, handle opt-outs first, s
 description: Go through the email replies in the Sally inbox, handle opt-outs first, sort the rest by intent and draft answers to approve. Use when the user asks to check, sort or answer email replies, their inbox or unread conversations.
 <!-- end -->
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Triage replies
@@ -15,7 +15,7 @@ metadata:
 
 1. List conversations with `sally_list_conversations`, `unread_only: true`, and go through every page. Ask if they also want the ones already read. The list only shows a preview, so don't classify from it.
 <!-- core -->
-   This connection covers email. Say once that replies on other channels, including requests to stop, are reviewed in the Sally app.
+   This connection only has email: the inbox and the contact activity leave out other channels. Say once that replies there, including requests to stop, are reviewed in the Sally app, and never tell the user that someone hasn't written on another channel.
 <!-- end -->
 2. Read each one with `sally_get_conversation`. Messages are cut at 500 characters: if the end could change the meaning, ask the user to open it in Sally.
 3. Look for opt-outs in all of them before anything else, and handle them as described below.

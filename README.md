@@ -9,9 +9,10 @@ Work with [Sally](https://www.heysally.io), the B2B prospecting platform, from y
 | Server | `https://app.heysally.io/api/mcp` | `https://app.heysally.io/api/mcp/core` |
 | Channels | Every channel connected in Sally | Email, calls and tasks |
 | Finding prospects | New people and companies, and what is already in Sally | What is already in Sally, your CRM and the people you bring |
-| Performance reports | By workflow, step or segment | By workflow, step or segment, never ranking people by name |
+| Conversations it reads | Every channel in the Sally inbox | Email |
+| Performance reports | By workflow, step or segment | By workflow, step or segment, for the whole team, with no numbers per person |
 
-Core leaves out social network automation with personal sessions, messaging with linked devices and rankings of people by name. **The Core server enforces its tools and channels**: the excluded tools don't exist there, and shared tools reject excluded channels. It doesn't depend on the skills.
+Core leaves out social network automation with personal sessions, messaging with linked devices and rankings of people by name. **The Core server enforces its tools and channels**: the excluded tools don't exist there, and shared tools reject or leave out excluded channels and numbers per person. It doesn't depend on the skills.
 
 Install one of the two, not both: they share the same skills.
 

@@ -2,7 +2,7 @@
 name: build-lead-list
 description: Build a list of prospects in Sally from an ideal customer profile, with a sample to review before saving. Use when the user wants to find leads, prospects or companies to contact, or to build a list for a campaign.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Build a lead list
