@@ -21,7 +21,7 @@ Install one of the two, not both: they share the same skills.
 | Skill | What it does | Writes or spends |
 | -- | -- | -- |
 | `getting-started` | Checks connection, accounts and credits, and picks the next step | No |
-| `build-lead-list` | Turns an ideal customer profile into a reviewed list | Yes |
+| `build-lead-list` | Turns an ideal customer profile or your spreadsheet into a reviewed list | Yes |
 | `enrich-and-score` | Completes data and rates fit with evidence | Yes |
 | `write-messages` | Writes and saves messages, and previews them with real contacts | Yes |
 | `design-workflow` | Builds a workflow as a paused draft | Yes |
@@ -54,6 +54,7 @@ Some skills offer something your assistant may already be able to do. They ask f
 
 | Skill | What it may offer | What it uses |
 | -- | -- | -- |
+| `build-lead-list` | Reading your spreadsheet. In Full, looking for companies on the web | The rows of your file, and public pages of companies |
 | `workflow-performance` | A page with the funnels, to compare or to show | Totals per workflow, with no contact data |
 
 A file or a page made this way is kept by your assistant, not by Sally. Check what it contains before you share it.
