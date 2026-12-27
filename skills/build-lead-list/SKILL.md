@@ -6,7 +6,7 @@ description: Build a list of prospects in Sally from an ideal customer profile, 
 description: Build a list of prospects in Sally from an ideal customer profile, using the contacts and companies already in Sally, the connected CRM or the people the user brings. Use when the user wants to select who to contact or to build a list for a campaign.
 <!-- end -->
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Build a lead list
@@ -26,7 +26,7 @@ The result is a named list the user has reviewed. Enrolling it in a workflow is 
 8. Saving is asynchronous. After a few minutes, check the list with `sally_search_contacts` (`list_id`) and report how many arrived and how many were left out.
 <!-- core -->
 3. Pick the source with the user:
-   - **Already in Sally:** `sally_search_contacts` or `sally_search_companies` with `filters`. `sally_aggregate_records` shows how many there are per group.
+   - **Already in Sally:** `sally_search_contacts` or `sally_search_companies` with `filters`. `sally_aggregate_records` shows how many there are per group, such as country or industry, but not per owner or assignee.
    - **In the connected CRM:** `sally_pull_from_crm` reads it again. It is for team admins, and its dry run says whether it creates new records.
    - **Brought by the user:** look each person up with `sally_search_contacts`, then create the missing ones with `sally_create_records`.
 4. Show a sample of about 10 as a table: name, title, company, location and why each one fits. Include the total that matches.

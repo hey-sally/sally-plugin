@@ -2,7 +2,7 @@
 name: reply-triage
 description: Go through the replies in the Sally inbox, handle opt-outs first, sort the rest by intent and draft answers to approve. Use when the user asks to check, sort or answer replies, their inbox or unread conversations.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Triage replies
