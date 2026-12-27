@@ -32,9 +32,9 @@ This connection doesn't search for new people or companies outside Sally, and th
 3. Remove the rows repeated in the file and say what is missing. Never fill in an email, a title or a company that the file doesn't have.
 4. Set apart whoever is marked as "do not contact", unsubscribed or similar, whatever the column is called. They never go into the list.
 5. Agree on a static list: reuse one from `sally_list_lists` or create it with `sally_save_list`.
-6. Create the rest with `sally_create_records` and `list_ids`, up to 100 per call. Each batch has its own dry run and its own yes. Sally recognizes a contact it already has by email or profile link, and a company by website or profile link. Rows without any of those would be created again: search them first by name and company, and ask about the doubtful ones.
+6. Create the rest with `sally_create_records` and `list_ids`, up to 100 per call. Each batch has its own dry run and its own yes. Say also which companies it would create (`companies_created`): a name written in another way than in Sally creates a second one. Sally recognizes a contact it already has by email or profile link, and a company by website or profile link. Rows without any of those would be created again: search them first by name and company, and ask about the doubtful ones.
 7. The ones that already exist come back in `skipped_duplicates` and are not changed or added to the list. If the user wants them in it, use `sally_update_list_membership`.
-8. For the people set apart in step 4, propose the blacklist. Create the new ones in a separate call, with `blacklisted: true` and no `list_ids`. For the ones already in Sally, follow "Opt-outs come first".
+8. For the people set apart in step 4, propose the blacklist. Create the new ones in a separate call, with `blacklisted: true` and no `list_ids`, and say that they will be blocked, because the dry run doesn't show it. For the ones already in Sally, follow "Opt-outs come first".
 9. Report how many were created, already existed, were blocked and were left out, and why.
 
 ## Opt-outs come first

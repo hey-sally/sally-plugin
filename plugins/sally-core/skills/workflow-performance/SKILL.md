@@ -24,7 +24,7 @@ This skill only reads from Sally. If the user wants to apply a change, go on wit
 Offer it after the answer in the chat when you compared three workflows or more, or when the user wants to show the results to someone. Make it one page, in this order:
 
 1. The period, the date you read the data and the answer in two sentences.
-2. The conversion funnel of each workflow, with the same scale, so they can be compared. Next to each rate, its base.
+2. The conversion funnel of each workflow, with bars in percent of the enrolled, so workflows of different sizes can be compared. Next to each rate, its base.
 3. The step where the most prospects are lost, with its causes.
 4. The proposed tests.
 
@@ -34,6 +34,7 @@ Use the same numbers as in the chat, and keep the early signs marked as such. Le
 
 - With fewer than 100 contacted, call a rate an early sign, not a result.
 - Recent enrollments haven't finished. Don't compare a workflow from this week with one from last month as equals.
+- Workflows with different channels lose people in different places. One based on calls has answered calls, not replies: compare it by interested and meetings, and say so. A stage that is missing in the response is zero.
 - A difference between workflows can come from the audience. Check it with `include_audience: true` before crediting the message.
 - Never promise an improvement. A test says what to try, not what will happen.
 - Report by workflow, step or segment. The numbers here are for the whole team: `sally_get_dashboard` doesn't filter or split them by user, and `sally_aggregate_records` doesn't group by owner or assignee. If the user asks for results per person, say they are in the Sally app. Don't rebuild them by counting tasks, contacts or conversations.
