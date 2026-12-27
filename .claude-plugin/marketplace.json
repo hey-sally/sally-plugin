@@ -14,6 +14,11 @@
             "name": "sally-core",
             "source": "./plugins/sally-core",
             "description": "Sally MCP Core: select and enrich leads, write emails, build and launch workflows, answer email replies and see what works in Sally."
+        },
+        {
+            "name": "sally-basics",
+            "source": "./plugins/sally-basics",
+            "description": "Sally Basics: define your ideal customer and write a three-email sequence. No Sally account needed."
         }
     ]
 }
