@@ -55,6 +55,7 @@ Some skills offer something your assistant may already be able to do. They ask f
 | Skill | What it may offer | What it uses |
 | -- | -- | -- |
 | `build-lead-list` | Reading your spreadsheet. In Full, looking for companies on the web | The rows of your file, and public pages of companies |
+| `enrich-and-score` | Checking the website or news of a company. A spreadsheet with the ratings | Names of companies to search. Names, companies and ratings in the file, with no emails or phones |
 | `workflow-performance` | A page with the funnels, to compare or to show | Totals per workflow, with no contact data |
 
 A file or a page made this way is kept by your assistant, not by Sally. Check what it contains before you share it.
