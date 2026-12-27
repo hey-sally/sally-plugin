@@ -6,6 +6,7 @@
 // Marker lines in a source SKILL.md, each alone on its line:
 //   <!-- full --> / <!-- core --> / <!-- end -->   text for one plugin only
 //   <!-- opt-outs -->                              inserts _shared/opt-outs.md
+//   <!-- assistant -->                             inserts _shared/assistant.md
 // _shared/footer.md goes at the end of every skill.
 //
 // Both modes also validate the result: format, known tools, and that Core never
@@ -24,6 +25,7 @@ const MAX_DESCRIPTION = 1024
 const tools = JSON.parse(read("tools.json"))
 const known = { full: new Set([...tools.core, ...tools.fullOnly]), core: new Set(tools.core) }
 const optOuts = read("skills/_shared/opt-outs.md").trimEnd()
+const assistant = read("skills/_shared/assistant.md").trimEnd()
 const footer = read("skills/_shared/footer.md")
 
 const errors = []
@@ -34,6 +36,7 @@ function render(source, variant) {
         .replace(/^<!-- (full|core) -->\n([\s\S]*?)(?=^<!-- (?:full|core|end) -->$)/gm, (_, block, body) => (block === variant ? body : ""))
         .replace(/^<!-- end -->\n/gm, "")
         .replace(/^<!-- opt-outs -->$/gm, () => optOuts)
+        .replace(/^<!-- assistant -->$/gm, () => assistant)
     return `${text.trimEnd()}\n\n${footer}`
 }
 

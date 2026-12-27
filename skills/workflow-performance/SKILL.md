@@ -1,13 +1,13 @@
 ---
 name: workflow-performance
-description: Compare how Sally workflows perform, find the step where prospects are lost and propose what to test next. Use when the user asks which workflow, sequence or campaign works best, why replies are low or what to improve. Read-only.
+description: Compare how Sally workflows perform, find the step where prospects are lost and propose what to test next. Use when the user asks which workflow, sequence or campaign works best, why replies are low or what to improve. Read-only in Sally. Can offer a visual report.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Analyze workflow performance
 
-This skill only reads. If the user wants to apply a change, go on with `write-messages` or `design-workflow`.
+This skill only reads from Sally. If the user wants to apply a change, go on with `write-messages` or `design-workflow`.
 
 ## Steps
 
@@ -19,10 +19,22 @@ This skill only reads. If the user wants to apply a change, go on with `write-me
 6. Read the content of that step and compare it with `sally_get_playbook` (`messages` or `sequence`).
 7. Propose up to three tests, the most useful first. For each one: what you saw, what to change, only one variable, and which number should move.
 
+## Visual report
+
+Offer it after the answer in the chat when you compared three workflows or more, or when the user wants to show the results to someone. Make it one page, in this order:
+
+1. The period, the date you read the data and the answer in two sentences.
+2. The conversion funnel of each workflow, with bars in percent of the enrolled, so workflows of different sizes can be compared. Next to each rate, its base.
+3. The step where the most prospects are lost, with its causes.
+4. The proposed tests.
+
+Use the same numbers as in the chat, and keep the early signs marked as such. Leave out the names and details of contacts. Say that the page doesn't update by itself. Don't add averages from the internet: they measure other things.
+
 ## Read the numbers with care
 
 - With fewer than 100 contacted, call a rate an early sign, not a result.
 - Recent enrollments haven't finished. Don't compare a workflow from this week with one from last month as equals.
+- Workflows with different channels lose people in different places. One based on calls has answered calls, not replies: compare it by interested and meetings, and say so. A stage that is missing in the response is zero.
 - A difference between workflows can come from the audience. Check it with `include_audience: true` before crediting the message.
 - Never promise an improvement. A test says what to try, not what will happen.
 <!-- core -->
@@ -32,3 +44,5 @@ This skill only reads. If the user wants to apply a change, go on with `write-me
 ## Output
 
 Start with the answer in two sentences: which one performs best and where the most prospects are lost. Then the table, the diagnosis and the tests.
+
+<!-- assistant -->

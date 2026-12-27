@@ -21,13 +21,13 @@ Install one of the two, not both: they share the same skills.
 | Skill | What it does | Writes or spends |
 | -- | -- | -- |
 | `getting-started` | Checks connection, accounts and credits, and picks the next step | No |
-| `build-lead-list` | Turns an ideal customer profile into a reviewed list | Yes |
+| `build-lead-list` | Turns an ideal customer profile or your spreadsheet into a reviewed list | Yes |
 | `enrich-and-score` | Completes data and rates fit with evidence | Yes |
 | `write-messages` | Writes and saves messages, and previews them with real contacts | Yes |
 | `design-workflow` | Builds a workflow as a paused draft | Yes |
 | `launch-workflow` | Enrolls and activates, the only one that does | Yes |
 | `reply-triage` | Handles opt-outs first, then drafts and sends approved replies | Yes |
-| `workflow-performance` | Finds what works, where prospects are lost and what to test | No |
+| `workflow-performance` | Finds what works, where prospects are lost and what to test, with an optional visual report | No |
 
 ## Install
 
@@ -48,6 +48,18 @@ For Core, install `sally-core@heysally`. Then run `/mcp` to sign in to Sally.
 
 **Other assistants.** Add the server URL as a remote MCP server with OAuth. The skills use the open [Agent Skills](https://agentskills.io) format, and each release has a zip per skill.
 
+## What your assistant adds
+
+Some skills offer something your assistant may already be able to do. They ask first, and they work without it.
+
+| Skill | What it may offer | What it uses |
+| -- | -- | -- |
+| `build-lead-list` | Reading your spreadsheet. In Full, looking for companies on the web | The rows of your file, and public pages of companies |
+| `enrich-and-score` | Checking the website or news of a company. A spreadsheet with the ratings | Names of companies to search. Names, companies and ratings in the file, with no emails or phones |
+| `workflow-performance` | A page with the funnels, to compare or to show | Totals per workflow, with no contact data |
+
+A file or a page made this way is kept by your assistant, not by Sally. Check what it contains before you share it.
+
 ## Permissions and data
 
 - The connector acts as your Sally user, with your role and only in your teams.
@@ -60,7 +72,7 @@ For Core, install `sally-core@heysally`. Then run `/mcp` to sign in to Sally.
 
 `skills/` is the only source. `plugins/*/skills/` is generated: don't edit it by hand.
 
-1. Edit `skills/<name>/SKILL.md` and raise its `metadata.version`. The common rules are in `skills/_shared/`, and changing them changes every skill that includes them.
+1. Edit `skills/<name>/SKILL.md` and raise its `metadata.version`. The common rules are in `skills/_shared/`, inserted with markers, and changing them changes every skill that includes them.
 2. Text for one version goes between `<!-- full -->` or `<!-- core -->` and `<!-- end -->`.
 3. Raise `version` in the `plugin.json` of each plugin that changes. Without it, people who already installed the plugin don't get the change.
 4. Run `node scripts/build.mjs` and commit the result.

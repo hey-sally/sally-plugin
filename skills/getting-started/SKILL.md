@@ -2,7 +2,7 @@
 name: getting-started
 description: Check that Sally is connected and ready, and pick what to do next. Use when the user just installed or connected Sally, asks what Sally can do here, or a Sally tool fails for a reason that isn't clear. Read-only.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Get started with Sally

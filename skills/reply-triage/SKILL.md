@@ -6,7 +6,7 @@ description: Go through the replies in the Sally inbox, handle opt-outs first, s
 description: Go through the email replies in the Sally inbox, handle opt-outs first, sort the rest by intent and draft answers to approve. Use when the user asks to check, sort or answer email replies, their inbox or unread conversations.
 <!-- end -->
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Triage replies

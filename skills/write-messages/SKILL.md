@@ -6,7 +6,7 @@ description: Write or improve prospecting messages in Sally, such as first messa
 description: Write or improve prospecting emails and call scripts in Sally, such as first emails, follow-ups and full sequences, with variables and AI blocks. Use when the user asks for outreach copy, a cold email, a follow-up or a better version of a workflow message.
 <!-- end -->
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Write prospecting messages
