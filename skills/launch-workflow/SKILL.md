@@ -2,7 +2,7 @@
 name: launch-workflow
 description: Check a Sally workflow, review who enters and what it costs, enroll contacts or companies and activate it, with a separate confirmation for each. Use when the user wants to launch, start or activate a workflow, or add people to one.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Launch a workflow

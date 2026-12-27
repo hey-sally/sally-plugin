@@ -6,7 +6,7 @@ description: Build a list of prospects in Sally from an ideal customer profile, 
 description: Build a list of prospects in Sally from an ideal customer profile, using the contacts and companies already in Sally, the connected CRM or the people the user brings. Use when the user wants to select who to contact or to build a list for a campaign.
 <!-- end -->
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Build a lead list

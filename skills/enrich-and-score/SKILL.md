@@ -2,7 +2,7 @@
 name: enrich-and-score
 description: Complete the missing emails, phones and data of contacts or companies in Sally and rate how well each one fits the ideal customer profile, with evidence. Use when the user wants to enrich, qualify, score or prioritize leads or a list.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Enrich and score leads

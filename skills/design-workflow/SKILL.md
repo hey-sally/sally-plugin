@@ -6,7 +6,7 @@ description: Plan and build a multichannel prospecting workflow in Sally as a pa
 description: Plan and build a prospecting workflow in Sally with emails, calls, tasks and AI steps, as a paused draft with its waits, branches and messages. Use when the user wants to create a sequence, cadence, campaign or automation. It doesn't enroll anyone or activate it.
 <!-- end -->
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Design a workflow
