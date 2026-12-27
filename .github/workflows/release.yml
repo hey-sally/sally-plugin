@@ -1,0 +1,29 @@
+name: Release
+
+# One release per skill version, with a zip of the skill for clients without plugins.
+on:
+    push:
+        branches: [main]
+
+permissions:
+    contents: write
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - name: Release the skill versions that don't have one
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  set -euo pipefail
+                  for dir in plugins/*/skills/*/; do
+                      skill=$(basename "$dir")
+                      plugin=$(echo "$dir" | cut -d/ -f2)
+                      version=$(sed -n 's/^  version: "\(.*\)"$/\1/p' "$dir/SKILL.md")
+                      tag="$plugin-$skill-v$version"
+                      if gh release view "$tag" >/dev/null 2>&1; then continue; fi
+                      (cd "$dir/.." && zip -qr "$RUNNER_TEMP/$tag.zip" "$skill")
+                      gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$GITHUB_SHA" --title "$plugin: $skill $version" --notes "Skill $skill $version for the $plugin plugin."
+                  done

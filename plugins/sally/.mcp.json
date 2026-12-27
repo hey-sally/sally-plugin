@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "sally": {
+            "type": "http",
+            "url": "https://app.heysally.io/api/mcp"
+        }
+    }
+}

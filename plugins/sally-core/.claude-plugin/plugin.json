@@ -1,0 +1,20 @@
+{
+    "name": "sally-core",
+    "displayName": "Sally MCP Core",
+    "version": "1.0.0",
+    "description": "Sally MCP Core: select and enrich leads, write emails, build and launch workflows, answer email replies and see what works in Sally.",
+    "author": {
+        "name": "Sally"
+    },
+    "homepage": "https://www.heysally.io",
+    "privacyPolicyUrl": "https://www.heysally.io/privacy",
+    "license": "UNLICENSED",
+    "keywords": [
+        "b2b",
+        "sales",
+        "prospecting",
+        "outbound",
+        "enrichment",
+        "workflows"
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "name": "heysally",
+    "description": "Sally's plugins: B2B prospecting from your assistant",
+    "owner": {
+        "name": "Sally"
+    },
+    "plugins": [
+        {
+            "name": "sally",
+            "source": "./plugins/sally",
+            "description": "Sally MCP Full: prospect, write, build and launch multichannel workflows, answer replies and see what works, with Sally's complete set of tools."
+        },
+        {
+            "name": "sally-core",
+            "source": "./plugins/sally-core",
+            "description": "Sally MCP Core: select and enrich leads, write emails, build and launch workflows, answer email replies and see what works in Sally."
+        }
+    ]
+}

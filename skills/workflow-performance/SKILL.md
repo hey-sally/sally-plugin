@@ -1,0 +1,34 @@
+---
+name: workflow-performance
+description: Compare how Sally workflows perform, find the step where prospects are lost and propose what to test next. Use when the user asks which workflow, sequence or campaign works best, why replies are low or what to improve. Read-only.
+metadata:
+  version: "1.0.0"
+---
+
+# Analyze workflow performance
+
+This skill only reads. If the user wants to apply a change, go on with `write-messages` or `design-workflow`.
+
+## Steps
+
+1. Agree on the period (30 days by default) and the outcome that matters: replies, interested or meetings.
+2. List the workflows with `sally_list_workflows` and pick the ones with enrollments. If there are many, ask which to compare.
+3. Call `sally_get_dashboard` once per workflow with the same dates and its id in `workflow_ids`. Use the conversion funnel, not the activity totals: they count different things and can't be mixed.
+4. Compare in one table: enrolled, contacted, replied, interested, meetings, and each rate with its base. Contacted is the base for replies.
+5. For the workflows that stand out, call `sally_get_workflow` with `include_metrics: true` and the same dates. Find the step with the largest loss, and separate its causes: errors, skipped for missing data, bounced, not opened or not answered.
+6. Read the content of that step and compare it with `sally_get_playbook` (`messages` or `sequence`).
+7. Propose up to three tests, the most useful first. For each one: what you saw, what to change, only one variable, and which number should move.
+
+## Read the numbers with care
+
+- With fewer than 100 contacted, call a rate an early sign, not a result.
+- Recent enrollments haven't finished. Don't compare a workflow from this week with one from last month as equals.
+- A difference between workflows can come from the audience. Check it with `include_audience: true` before crediting the message.
+- Never promise an improvement. A test says what to try, not what will happen.
+<!-- core -->
+- Report by workflow, step or segment. Don't rank or compare team members by name, even if the data has a breakdown by user. Say that this connection reports in aggregate.
+<!-- end -->
+
+## Output
+
+Start with the answer in two sentences: which one performs best and where the most prospects are lost. Then the table, the diagnosis and the tests.

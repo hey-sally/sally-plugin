@@ -1,0 +1,20 @@
+{
+    "name": "sally",
+    "displayName": "Sally MCP Full",
+    "version": "1.0.0",
+    "description": "Sally MCP Full: prospect, write, build and launch multichannel workflows, answer replies and see what works, with Sally's complete set of tools.",
+    "author": {
+        "name": "Sally"
+    },
+    "homepage": "https://www.heysally.io",
+    "privacyPolicyUrl": "https://www.heysally.io/privacy",
+    "license": "UNLICENSED",
+    "keywords": [
+        "b2b",
+        "sales",
+        "prospecting",
+        "outbound",
+        "enrichment",
+        "workflows"
+    ]
+}

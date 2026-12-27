@@ -1,0 +1,33 @@
+name: Validate
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+
+permissions:
+    contents: read
+
+jobs:
+    validate:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+            - name: Generated skills are valid and up to date
+              run: node scripts/build.mjs --check
+            - name: Changed skills and plugins have a new version
+              if: github.event_name == 'pull_request'
+              env:
+                  BASE: origin/${{ github.base_ref }}
+              run: node scripts/check-versions.mjs "$BASE"
+            - name: Manifests are valid
+              run: |
+                  npm install --global @anthropic-ai/claude-code
+                  claude plugin validate . --strict
+                  claude plugin validate plugins/sally --strict
+                  claude plugin validate plugins/sally-core --strict --profile directory
