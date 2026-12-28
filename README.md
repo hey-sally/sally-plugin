@@ -99,3 +99,7 @@ A file or a page made this way is kept by your assistant, not by Sally. Check wh
 4. Run `node scripts/build.mjs` and commit the result.
 
 `tools.json` lists the tools of each server. The build fails if a skill names one that its server doesn't have, or if a Core skill names an excluded channel. Update it when the Sally server adds or removes tools.
+
+## License
+
+All rights reserved. You can read this repository, and install and use the plugins and skills for free. You can't copy, adapt or redistribute them without permission. See [LICENSE](LICENSE).
