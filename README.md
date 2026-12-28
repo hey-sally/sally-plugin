@@ -61,7 +61,7 @@ For Core, install `sally-core@heysally`. Then run `/mcp` to sign in to Sally. Wi
 
 **Team and Enterprise.** If your organization blocks other sources, an owner has to add the marketplace in the organization settings.
 
-**Other assistants.** Add the server URL as a remote MCP server with OAuth. The skills use the open [Agent Skills](https://agentskills.io) format, and each release has a zip per skill.
+**Other assistants.** Add the server URL as a remote MCP server with OAuth. The skills use the open [Agent Skills](https://agentskills.io) format, and each release has a zip per skill. For assistants that take a whole plugin as a file, such as Copilot Cowork, the [plugins release](https://github.com/hey-sally/sally-plugin/releases/tag/plugins) has one zip per plugin.
 
 ## What your assistant adds
 
