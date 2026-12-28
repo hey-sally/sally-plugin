@@ -27,3 +27,18 @@ jobs:
                       (cd "$dir/.." && zip -qr "$RUNNER_TEMP/$tag.zip" "$skill")
                       gh release create "$tag" "$RUNNER_TEMP/$tag.zip" --target "$GITHUB_SHA" --title "$plugin: $skill $version" --notes "Skill $skill $version for the $plugin plugin."
                   done
+            # One fixed release with each whole plugin, for assistants that take a plugin as a file.
+            # heysally.io/skills links to these names, so the tag and the file names must not change.
+            - name: Update the zip of each plugin
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  set -euo pipefail
+                  mkdir "$RUNNER_TEMP/plugins"
+                  for dir in plugins/*/; do
+                      (cd "$dir" && zip -qr "$RUNNER_TEMP/plugins/$(basename "$dir").zip" .)
+                  done
+                  if ! gh release view plugins >/dev/null 2>&1; then
+                      gh release create plugins --target "$GITHUB_SHA" --latest=false --title "Plugins" --notes "The current version of each plugin as a zip, with all its skills."
+                  fi
+                  gh release upload plugins "$RUNNER_TEMP"/plugins/*.zip --clobber
