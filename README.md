@@ -4,7 +4,7 @@ Work with [Sally](https://www.heysally.io), the B2B prospecting platform, from y
 
 ## Two versions for Sally users
 
-| | Sally MCP Full (`sally`) | Sally MCP Core (`sally-core`) |
+| | Sally MCP Full (`sally`) | Sally (`sally-core`) |
 | -- | -- | -- |
 | Server | `https://app.heysally.io/api/mcp` | `https://app.heysally.io/api/mcp/core` |
 | Channels | Every channel connected in Sally | Email, calls and tasks |

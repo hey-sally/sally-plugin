@@ -1,4 +1,4 @@
-# Sally MCP Core
+# Sally
 
 Run your B2B prospecting in [Sally](https://www.heysally.io) from a conversation: choose who to contact, complete their data, write the emails, build and launch the workflow, answer the replies and see what works.
 
