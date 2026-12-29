@@ -1,4 +1,4 @@
-# Sally MCP Core
+# Sally
 
 Run your B2B prospecting in [Sally](https://www.heysally.io) from a conversation: choose who to contact, complete their data, write the emails, build and launch the workflow, answer the replies and see what works.
 
@@ -9,6 +9,12 @@ The plugin brings the Sally connector and ten skills. Each skill knows which Sal
 - A Sally account with an active plan or trial. When you connect, Sally asks you to sign in and approve the access.
 - To send emails, an email account connected in Sally.
 - To enrich data and run AI steps, credits in your Sally team.
+
+## Install in Claude Code
+
+```
+/plugin install sally-core --marketplace hey-sally/sally-plugin
+```
 
 ## Try it
 
@@ -35,7 +41,18 @@ The plugin brings the Sally connector and ten skills. Each skill knows which Sal
 
 ## What it covers
 
-Core works with email, calls, tasks and AI steps, and with the contacts and companies already in Sally, in your connected CRM or in the file you bring. Performance reports are for the whole team, with no numbers per person. Other channels are used in the Sally app.
+It works with email, calls, tasks and AI steps, and with the contacts and companies already in Sally, in your connected CRM or in the file you bring. Performance reports are for the whole team, with no numbers per person. Other channels are used in the Sally app.
+
+## What it may use from your assistant
+
+Some skills offer to use something your assistant can already do. They ask first, and they work without it.
+
+- **Web search and public pages:** `icp-definer` can read your company's website, and `enrich-and-score`, `write-messages` and `meeting-brief` can look up a company or its recent news. They search by company name, never for people or their contact details.
+- **Files:** `build-lead-list` and `design-workflow` can read a spreadsheet or a sequence you bring, and `enrich-and-score` can create a spreadsheet with the ratings.
+- **Calendar:** `reply-triage` can check when you are free, if your calendar is connected to your assistant.
+- **Pages:** `meeting-brief` can make a page with the brief, which includes the history with that contact, and `workflow-performance` one with the funnels, with no contact data.
+
+Those files and pages are kept by your assistant, not by Sally.
 
 ## Permissions and data
 
@@ -45,6 +62,6 @@ Core works with email, calls, tasks and AI steps, and with the contacts and comp
 - The skills are text. The plugin has no secrets and runs no code on your computer.
 - To remove the access, go to Settings > Integrations > MCPs in Sally and revoke it.
 
-[Privacy policy](https://www.heysally.io/privacy) · [Terms](https://www.heysally.io/terms) · [Help](https://www.heysally.io/en/help/ai-agent/connect-your-ai-agent)
+[Privacy policy](https://www.heysally.io/privacy) · [Terms](https://www.heysally.io/terms) · [Help](https://www.heysally.io/en/help/ai-agent/use-sally-in-claude)
 
 All rights reserved. You can install and use the plugin for free. See [LICENSE](LICENSE).
