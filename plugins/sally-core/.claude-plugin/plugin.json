@@ -7,7 +7,11 @@
         "name": "Sally"
     },
     "homepage": "https://www.heysally.io",
+    "icon": "./.claude-plugin/icon.png",
+    "documentationUrl": "https://www.heysally.io/en/help/ai-agent/use-sally-in-claude",
+    "supportUrl": "https://www.heysally.io/en/help",
     "privacyPolicyUrl": "https://www.heysally.io/privacy",
+    "termsOfServiceUrl": "https://www.heysally.io/terms",
     "license": "UNLICENSED",
     "keywords": [
         "b2b",
