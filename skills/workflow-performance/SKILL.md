@@ -2,7 +2,7 @@
 name: workflow-performance
 description: Compare how Sally workflows perform, find the step where prospects are lost and propose what to test next. Use when the user asks which workflow, sequence or campaign works best, why replies are low or what to improve. Read-only in Sally. Can offer a visual report.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Analyze workflow performance
@@ -35,7 +35,7 @@ Use the same numbers as in the chat, and keep the early signs marked as such. Le
 - With fewer than 100 contacted, call a rate an early sign, not a result.
 - Recent enrollments haven't finished. Don't compare a workflow from this week with one from last month as equals.
 - Workflows with different channels lose people in different places. One based on calls has answered calls, not replies: compare it by interested and meetings, and say so. A stage that is missing in the response is zero.
-- A difference between workflows can come from the audience. Check it with `include_audience: true` before crediting the message.
+- A difference between workflows can come from the audience. Check it with `sally_get_dashboard` and `include_audience: true` before crediting the message.
 - Never promise an improvement. A test says what to try, not what will happen.
 <!-- core -->
 - Report by workflow, step or segment. The numbers here are for the whole team: `sally_get_dashboard` doesn't filter or split them by user, and `sally_aggregate_records` doesn't group by owner or assignee. If the user asks for results per person, say they are in the Sally app. Don't rebuild them by counting tasks, contacts or conversations.
