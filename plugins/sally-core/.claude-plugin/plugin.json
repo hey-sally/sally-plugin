@@ -1,7 +1,7 @@
 {
     "name": "sally-core",
     "displayName": "Sally MCP Core",
-    "version": "1.2.3",
+    "version": "1.2.4",
     "description": "Sally MCP Core: select and enrich leads, write emails, build and launch workflows, answer email replies and see what works in Sally.",
     "author": {
         "name": "Sally"
