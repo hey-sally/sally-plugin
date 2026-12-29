@@ -1,4 +1,4 @@
-# Sally MCP Full
+# Sally Full
 
 Run your multichannel B2B prospecting in [Sally](https://www.heysally.io) from a conversation: find new people and companies, complete their data, write the messages, build and launch the workflow, answer the replies and see what works.
 
@@ -41,7 +41,7 @@ The plugin brings the Sally connector, with its complete set of tools, and ten s
 - The skills are text. The plugin has no secrets and runs no code on your computer.
 - To remove the access, go to Settings > Integrations > MCPs in Sally and revoke it.
 
-Install this plugin or Sally MCP Core, not both: they share the same skills.
+Install this plugin or Sally (`sally-core`), not both: they share the same skills.
 
 [Privacy policy](https://www.heysally.io/privacy) · [Terms](https://www.heysally.io/terms) · [Help](https://www.heysally.io/en/help/ai-agent/connect-your-ai-agent)
 

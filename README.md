@@ -2,30 +2,19 @@
 
 Work with [Sally](https://www.heysally.io), the B2B prospecting platform, from your AI assistant. Each plugin brings the Sally connector and a set of skills that know which Sally tools to use, in what order, and what to ask you before writing, spending or sending.
 
-## Two versions for Sally users
+## Two versions
 
-| | Sally MCP Full (`sally`) | Sally MCP Core (`sally-core`) |
+| | Sally (`sally-core`) | Sally Full (`sally`) |
 | -- | -- | -- |
-| Server | `https://app.heysally.io/api/mcp` | `https://app.heysally.io/api/mcp/core` |
-| Channels | Every channel connected in Sally | Email, calls and tasks |
-| Finding prospects | New people and companies, and what is already in Sally | What is already in Sally, your CRM and the people you bring |
-| Conversations it reads | Every channel in the Sally inbox | Email |
-| Performance reports | By workflow, step or segment | By workflow, step or segment, for the whole team, with no numbers per person |
+| Server | `https://app.heysally.io/api/mcp/core` | `https://app.heysally.io/api/mcp` |
+| Channels | Email, calls and tasks | Every channel connected in Sally |
+| Finding prospects | What is already in Sally, your CRM and the people you bring | New people and companies, and what is already in Sally |
+| Conversations it reads | Email | Every channel in the Sally inbox |
+| Performance reports | By workflow, step or segment, for the whole team, with no numbers per person | By workflow, step or segment |
 
-Core leaves out social network automation with personal sessions, messaging with linked devices and rankings of people by name. **The Core server enforces its tools and channels**: the excluded tools don't exist there, and shared tools reject or leave out excluded channels and numbers per person. It doesn't depend on the skills.
+The `sally-core` plugin leaves out social network automation with personal sessions, messaging with linked devices and rankings of people by name. **Its server enforces its tools and channels**: the excluded tools don't exist there, and shared tools reject or leave out excluded channels and numbers per person. It doesn't depend on the skills.
 
 Install one of the two, not both: they share the same skills.
-
-## Without a Sally account
-
-Sally Basics (`sally-basics`) has two skills and no connector. It asks for no account and no sign-in, and sends nothing to Sally.
-
-| Skill | What it does |
-| -- | -- |
-| `icp-definer` | Defines your ideal customer from your website and what you know about your customers |
-| `cold-email-sequence` | Writes three cold emails, with the days between them and the reason for each one |
-
-If you start using Sally later, install Full or Core and remove this one: both have their own `icp-definer`, which can also save the result.
 
 ## Skills
 
@@ -44,7 +33,7 @@ If you start using Sally later, install Full or Core and remove this one: both h
 
 ## Install
 
-For Full and Core you need a Sally account. When you connect, Sally asks you to sign in and approve the access.
+You need a Sally account. When you connect, Sally asks you to sign in and approve the access.
 
 **Claude (web and desktop).** Go to Customize > Plugins > Add marketplace, enter `hey-sally/sally-plugin`, add the plugin and connect Sally from its Connectors tab.
 
@@ -55,7 +44,7 @@ For Full and Core you need a Sally account. When you connect, Sally asks you to 
 /plugin install sally@heysally
 ```
 
-For Core, install `sally-core@heysally`. Then run `/mcp` to sign in to Sally. Without an account, install `sally-basics@heysally`.
+That is Sally Full. For Sally, install `sally-core@heysally`. Then run `/mcp` to sign in.
 
 **One skill in Claude, on any plan.** Download its zip from the [releases](https://github.com/hey-sally/sally-plugin/releases) and upload it in Customize > Skills. It needs code execution turned on in the settings.
 
@@ -70,13 +59,12 @@ Some skills offer something your assistant may already be able to do. They ask f
 | Skill | What it may offer | What it uses |
 | -- | -- | -- |
 | `icp-definer` | Reading the website of your company | Public pages, and what you tell it |
-| `build-lead-list` | Reading your spreadsheet. In Full, looking for companies on the web | The rows of your file, and public pages of companies |
+| `build-lead-list` | Reading your spreadsheet. In Sally Full, looking for companies on the web | The rows of your file, and public pages of companies |
 | `enrich-and-score` | Checking the website or news of a company. A spreadsheet with the ratings | Names of companies to search. Names, companies and ratings in the file, with no emails or phones |
 | `write-messages` | Looking for recent news of a company | Names of companies to search |
 | `design-workflow` | Reading a sequence you already have | Its steps and texts |
 | `reply-triage` | Free times from your calendar | When you are busy, not your events |
 | `meeting-brief` | News of the company. A page with the brief | Name of the company to search. The history with that contact in the page |
-| `cold-email-sequence` | A recent fact, if you write to one company | Name of the company to search |
 | `workflow-performance` | A page with the funnels, to compare or to show | Totals per workflow, with no contact data |
 
 A file or a page made this way is kept by your assistant, not by Sally. Check what it contains before you share it.
@@ -94,11 +82,11 @@ A file or a page made this way is kept by your assistant, not by Sally. Check wh
 `skills/` is the only source. `plugins/*/skills/` is generated: don't edit it by hand.
 
 1. Edit `skills/<name>/SKILL.md` and raise its `metadata.version`. The common rules are in `skills/_shared/`, inserted with markers, and changing them changes every skill that includes them.
-2. Text for one version goes between `<!-- full -->`, `<!-- core -->` or `<!-- basics -->` and `<!-- end -->`. For two, `<!-- full core -->`. A new skill goes in Full and Core, unless `SKILL_PLUGINS` in `scripts/build.mjs` says otherwise.
+2. Text for one version goes between `<!-- full -->` (Sally Full) or `<!-- core -->` (Sally) and `<!-- end -->`. Every skill goes in both plugins.
 3. Raise `version` in the `plugin.json` of each plugin that changes. Without it, people who already installed the plugin don't get the change.
 4. Run `node scripts/build.mjs` and commit the result.
 
-`tools.json` lists the tools of each server. The build fails if a skill names one that its server doesn't have, or if a Core skill names an excluded channel. Update it when the Sally server adds or removes tools.
+`tools.json` lists the tools of each server. The build fails if a skill names one that its server doesn't have, or if a skill of `sally-core` names an excluded channel. Update it when the Sally server adds or removes tools.
 
 ## License
 

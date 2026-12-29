@@ -8,17 +8,12 @@
         {
             "name": "sally",
             "source": "./plugins/sally",
-            "description": "Sally MCP Full: prospect, write, build and launch multichannel workflows, answer replies and see what works, with Sally's complete set of tools."
+            "description": "Prospect, write, build and launch multichannel workflows, answer replies and see what works, with Sally's complete set of tools."
         },
         {
             "name": "sally-core",
             "source": "./plugins/sally-core",
-            "description": "Sally MCP Core: select and enrich leads, write emails, build and launch workflows, answer email replies and see what works in Sally."
-        },
-        {
-            "name": "sally-basics",
-            "source": "./plugins/sally-basics",
-            "description": "Sally Basics: define your ideal customer and write a three-email sequence. No Sally account needed."
+            "description": "Select and enrich leads, write emails, build and launch workflows, answer email replies and see what works in Sally."
         }
     ]
 }
