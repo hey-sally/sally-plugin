@@ -18,7 +18,7 @@ Two B2B prospecting skills from [Sally](https://www.heysally.io) that work witho
 - To read a website or look for recent news of a company, they use your assistant's web access, and they ask first.
 - The skills are text. The plugin has no secrets and runs no code on your computer.
 
-If you start using Sally, install Sally (`sally-core`) or Sally MCP Full (`sally`) and remove this plugin: both have their own `icp-definer`, which can also save the result.
+If you start using Sally, install Sally MCP Core or Sally MCP Full and remove this plugin: both have their own `icp-definer`, which can also save the result.
 
 [Privacy policy](https://www.heysally.io/privacy) · [Terms](https://www.heysally.io/terms)
 

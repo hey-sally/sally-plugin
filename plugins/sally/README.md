@@ -41,7 +41,7 @@ The plugin brings the Sally connector, with its complete set of tools, and ten s
 - The skills are text. The plugin has no secrets and runs no code on your computer.
 - To remove the access, go to Settings > Integrations > MCPs in Sally and revoke it.
 
-Install this plugin or `sally-core`, not both: they share the same skills.
+Install this plugin or Sally MCP Core, not both: they share the same skills.
 
 [Privacy policy](https://www.heysally.io/privacy) · [Terms](https://www.heysally.io/terms) · [Help](https://www.heysally.io/en/help/ai-agent/connect-your-ai-agent)
 

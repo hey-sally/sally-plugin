@@ -13,7 +13,7 @@
         {
             "name": "sally-core",
             "source": "./plugins/sally-core",
-            "description": "Select and enrich leads, write emails, build and launch workflows, answer email replies and see what works in Sally."
+            "description": "Sally MCP Core: select and enrich leads, write emails, build and launch workflows, answer email replies and see what works in Sally."
         },
         {
             "name": "sally-basics",
