@@ -2,7 +2,7 @@
 name: write-messages
 description: Write or improve prospecting emails and call scripts in Sally, such as first emails, follow-ups and full sequences, with variables and AI blocks. Use when the user asks for outreach copy, a cold email, a follow-up or a better version of a workflow message. Can offer to look for recent news of the company.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Write prospecting messages
@@ -24,7 +24,7 @@ This skill writes and saves copy. It never sends: use `launch-workflow` to start
 
 For messages to specific people, up to 10 companies per request. For a whole list, use the AI blocks of a workflow, which research each contact.
 
-1. Leave out whoever is in the blacklist or asked not to be contacted.
+1. Leave out whoever is in the blacklist or asked not to be contacted. `sally_get_contact` doesn't show the blacklist: check it with `sally_search_contacts` and `columns: ["blacklisted", "company.blacklisted"]`.
 2. Offer to look for a recent public fact about each company, such as a launch, an opening or a change of strategy. Use it only if it gives a real reason to write. If there is none, write from the person's role and don't force it.
 3. Show each draft with its recipient and, next to it, the fact, the link and the date you read it. Don't use personal information about the prospect, even if it is public.
 4. Offer to save the approved emails as pending tasks with `sally_create_task` (`type: automatedEmail`), with the `channel_id` of an email account from `sally_list_connections`. The text is used as is, so write it without variables or AI blocks. Nothing is sent until someone completes the task in Sally.

@@ -2,7 +2,7 @@
 name: launch-workflow
 description: Check a Sally workflow, review who enters and what it costs, enroll contacts or companies and activate it, with a separate confirmation for each. Use when the user wants to launch, start or activate a workflow, or add people to one.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Launch a workflow
@@ -11,7 +11,7 @@ Enrolling and activating reach real people and can't be taken back. Never do eit
 
 ## Steps
 
-1. Read the workflow with `sally_get_workflow`: status, entity, steps, estimated credits per contact and `graph_issues`. If there are issues, stop and fix them with `design-workflow`.
+1. Read the workflow with `sally_get_workflow`: status, entity, steps, estimated credits per contact and `graph_issues`. A message step with no text or account isn't listed there: look for them in each `config`. If something is wrong, stop and fix it with `design-workflow`.
    If it has steps this connection doesn't cover, Sally rejects enrolling and activating. Say that it has to be launched from the Sally app.
 2. Check the sending accounts with `sally_list_connections` and the balance with `sally_get_credits`.
 3. Resolve the audience with `sally_search_contacts` or `sally_search_companies`, usually by `list_id`. Say how many there are.

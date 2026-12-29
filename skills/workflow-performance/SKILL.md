@@ -2,7 +2,7 @@
 name: workflow-performance
 description: Compare how Sally workflows perform, find the step where prospects are lost and propose what to test next. Use when the user asks which workflow, sequence or campaign works best, why replies are low or what to improve. Read-only in Sally. Can offer a visual report.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Analyze workflow performance
@@ -37,6 +37,9 @@ Use the same numbers as in the chat, and keep the early signs marked as such. Le
 - Workflows with different channels lose people in different places. One based on calls has answered calls, not replies: compare it by interested and meetings, and say so. A stage that is missing in the response is zero.
 - A difference between workflows can come from the audience. Check it with `sally_get_dashboard` and `include_audience: true` before crediting the message.
 - Never promise an improvement. A test says what to try, not what will happen.
+- The step metrics cover only the steps the workflow has today. If the funnel shows emails, calls or messages that no step accounts for, steps were removed later: say so, and don't call the last step you see the largest loss.
+- The team totals also count archived workflows, which `sally_list_workflows` and `sally_get_workflow` don't show. If you split the total by workflow, group the ids that aren't in the list as archived.
+- In a workflow of companies, the enrolled are companies: use `audience_entity: company`. The audience of contacts leaves them out, so its total can be lower than the enrolled.
 <!-- core -->
 - Report by workflow, step or segment. The numbers here are for the whole team: `sally_get_dashboard` doesn't filter or split them by user, and `sally_aggregate_records` doesn't group by owner or assignee. If the user asks for results per person, say they are in the Sally app. Don't rebuild them by counting tasks, contacts or conversations.
 <!-- end -->
